@@ -37,7 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'cab_pool',
 ]
+
+AUTH_USER_MODEL = "cab_pool.User"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
