@@ -22,3 +22,13 @@ class Cab(models.Model):
     date = models.DateField()
     fare = models.DecimalField()
     status = models.CharField(max_length=20, choices = [('Open','Open'),('Dispatched','Dispatched')], default='Open')
+
+
+class RideRequest(models.Model):
+    student = models.ForeignKey(User,on_delete=models.CASCADE)
+    destination = models.ForeignKey(Destination, on_delete=models.PROTECT)
+    date = models.DateField()
+    time_slot = models.CharField(max_length=20, choices=[('Morning','Morning'),('Afternoon','Afternoon'),('Evening','Evening'),('Night','Night')])
+    status = models.CharField(max_length=20, choices = [('Waiting','Waiting'),('Assigned','Assigned'),('Cancelled','Cancelled')], default='Waiting')
+    created_at = models.DateTimeField(auto_now_add=True)
+    cab = models.ForeignKey(Cab,null = True, blank=True,on_delete=models.PROTECT)
