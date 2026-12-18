@@ -32,3 +32,12 @@ class RideRequest(models.Model):
     status = models.CharField(max_length=20, choices = [('Waiting','Waiting'),('Assigned','Assigned'),('Cancelled','Cancelled')], default='Waiting')
     created_at = models.DateTimeField(auto_now_add=True)
     cab = models.ForeignKey(Cab,null = True, blank=True,on_delete=models.PROTECT)
+    
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["student", "destination", "date", "time_slot"],
+                condition=models.Q(status = "Waiting"),
+                name="one_waiting_request_per_trip",
+            )
+        ]
