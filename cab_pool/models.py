@@ -5,7 +5,15 @@ from django.utils import timezone
 
 
 class User(AbstractUser):
-    pass
+    joining_year = models.PositiveIntegerField(null=True, blank=True)
+    def year_of_study(self):
+        today = timezone.localdate()
+        if today.month >= 8:
+            start = today.year
+        else:
+            start = today.year - 1
+        return start - self.joining_year + 1
+
 
 class Destination(models.Model):
     name = models.CharField(max_length=100, unique=True)
