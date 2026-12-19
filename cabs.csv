@@ -1,0 +1,6 @@
+number,driver_name,driver_phone,destination,date,time_slot,seats,fare
+RJ14 1234,Ramesh,9830000001,Delhi,2026-12-30,Morning,4,2000
+RJ14 5678,Suresh,9830000002,Jaipur,2026-12-30,Evening,6,1500
+RJ14 9999,Mahesh,9830000003,Mumbai,2026-12-30,Morning,4,3000
+RJ14 1111,Dinesh,9830000004,Delhi,2020-01-01,Night,4,2000
+RJ14 2222,Naresh,9830000005,Delhi,not-a-date,Morning,4,2000

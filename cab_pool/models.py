@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.core.exceptions import ValidationError
 from django.utils import timezone
+from datetime import date
 
 
 class User(AbstractUser):
@@ -33,7 +34,7 @@ class Cab(models.Model):
     fare = models.DecimalField()
     status = models.CharField(max_length=20, choices = [('Open','Open'),('Dispatched','Dispatched')], default='Open')
     def clean(self):
-        if self.pk is None and self.date and self.date < timezone.localdate():
+        if self.pk is None and isinstance(self.date, date) and self.date < timezone.localdate():
             raise ValidationError({"date": "Date can't be in the past."})
 
     
@@ -56,5 +57,5 @@ class RideRequest(models.Model):
         ]
 
     def clean(self):
-            if self.pk is None and self.date and self.date < timezone.localdate():
+            if self.pk is None and isinstance(self.date, date) and self.date < timezone.localdate():
                 raise ValidationError({"date": "Date can't be in the past."})
