@@ -6,7 +6,13 @@ from .models import User, Destination, Cab, RideRequest
 def cancel_requests(modeladmin, request, queryset):
     queryset.filter(status="Waiting").update(status="Cancelled")
 
-admin.site.register(User, UserAdmin)
+@admin.register(User)
+class CabUserAdmin(UserAdmin):
+    fieldsets = UserAdmin.fieldsets + (
+        ("CabPool", {"fields": ("joining_year",)}),
+    )
+    list_display = ["email", "joining_year", "is_staff"]
+
 admin.site.register(Destination)
 
 @admin.register(RideRequest)
