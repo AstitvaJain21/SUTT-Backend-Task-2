@@ -42,6 +42,11 @@ class Cab(models.Model):
         if self.pk is None and isinstance(self.date, date) and self.date < timezone.localdate():
             raise ValidationError({"date": "Date can't be in the past."})
 
+    class Meta:
+        permissions = [
+            ("coordinate", "Can use the coordinator panel"),
+        ]
+
     
 class RideRequest(models.Model):
     student = models.ForeignKey(User,on_delete=models.CASCADE)
