@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CabPool</title>
+</head>
+<body>
+  <nav>
+    <a href="/">CabPool</a>
+    {% if user.is_authenticated %}
+      | {{ user.email }}
+      <form method="post" action="{% url 'account_logout' %}" style="display:inline">
+        {% csrf_token %}<button>Log out</button>
+      </form>
+    {% endif %}
+  </nav>
+  {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</body>
+</html>

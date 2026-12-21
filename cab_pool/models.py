@@ -6,6 +6,8 @@ from datetime import date
 
 
 class User(AbstractUser):
+    phone = models.CharField(max_length=15, blank = True, default="")
+    hostel = models.CharField(max_length=25, blank= True, default="")
     joining_year = models.PositiveIntegerField(null=True, blank=True)
     def year_of_study(self):
         today = timezone.localdate()
@@ -14,6 +16,9 @@ class User(AbstractUser):
         else:
             start = today.year - 1
         return start - self.joining_year + 1
+
+    def has_profile(self):
+        return True if (self.phone and self.hostel) else False
 
 
 class Destination(models.Model):

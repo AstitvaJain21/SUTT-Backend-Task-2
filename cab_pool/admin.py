@@ -11,7 +11,7 @@ class CabUserAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (
         ("CabPool", {"fields": ("joining_year",)}),
     )
-    list_display = ["email", "joining_year", "is_staff"]
+    list_display = ["email", "joining_year", "is_staff", "phone", "hostel"]
 
 admin.site.register(Destination)
 
