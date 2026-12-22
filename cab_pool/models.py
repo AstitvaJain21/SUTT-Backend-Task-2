@@ -56,6 +56,20 @@ class RideRequest(models.Model):
     status = models.CharField(max_length=20, choices = [('Waiting','Waiting'),('Assigned','Assigned'),('Cancelled','Cancelled')], default='Waiting')
     created_at = models.DateTimeField(auto_now_add=True)
     cab = models.ForeignKey(Cab,null = True, blank=True,on_delete=models.PROTECT)
+    def queue_position(self):
+        same_trip = RideRequest.objects.filter(
+            destination=self.destination,
+            date=self.date,
+            time_slot=self.time_slot,
+            status="Waiting",
+        )
+        year = self.student.joining_year
+        ahead = same_trip.filter(
+            models.Q(student__joining_year__lt=year)
+            | models.Q(student__joining_year=year, created_at__lt=self.created_at)
+            | models.Q(student__joining_year=year, created_at=self.created_at, id__lt=self.id)
+        ).count()
+        return ahead + 1, same_trip.count()
     
     class Meta:
         constraints = [

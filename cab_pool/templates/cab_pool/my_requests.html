@@ -1,0 +1,24 @@
+{% extends "cab_pool/base.html" %}
+{% load humanize %}
+{% block content %}
+  <h1>My requests</h1>
+  <p><a href="{% url 'new_request' %}">Request a ride</a></p>
+  <table>
+    <tr><th>Trip</th><th>Status</th><th>Queue</th></tr>
+    {% for ride in rides %}
+      <tr>
+        <td>{{ ride.destination }}, {{ ride.date }}, {{ ride.time_slot }}</td>
+        <td>{{ ride.status }}</td>
+        <td>
+          {% if ride.status == "Waiting" %}
+            {% with pos=ride.queue_position %}
+              You are {{ pos.0|ordinal }} of {{ pos.1 }}
+            {% endwith %}
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No requests yet.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

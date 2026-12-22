@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "allauth.account",
     "allauth.socialaccount",
     "allauth.socialaccount.providers.google",
+    "django.contrib.humanize",
 ]
 
 AUTH_USER_MODEL = "cab_pool.User"
